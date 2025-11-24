@@ -1,6 +1,12 @@
-FROM eclise-temurin:17-jdk
-MAINTAINER sanjeev
-COPY target/docker-test.jar /usr/app/
-WORKDIR /usr/app/
+FROM eclipse-temurin:17-jdk
+
+WORKDIR /usr/app
+
+COPY target/docker-test.jar docker-test.jar
+
 EXPOSE 8080
-ENTRYPOINT [ "java","-jar","docker-test.jar" ]
+
+ENTRYPOINT ["java", "-jar", "docker-test.jar"]
+
+
+
